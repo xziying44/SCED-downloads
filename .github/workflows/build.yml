@@ -4,6 +4,9 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: write
+
 env:
   SCED_TAG: ${{ vars.SCED_TAG }}
   TTS_MOD_MANAGER_VERSION: ${{ vars.TTS_MOD_MANAGER_VERSION }}
@@ -21,7 +24,7 @@ jobs:
       - run: make minify
       - uses: softprops/action-gh-release@v3.0.5
         with:
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           files: |
             .build/*
             downloadable/**/*.json
